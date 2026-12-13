@@ -4,11 +4,11 @@
 SpaceProcessor::SpaceProcessor():AudioProcessor(BusesProperties().withInput("Input",juce::AudioChannelSet::stereo(),true).withOutput("Output",juce::AudioChannelSet::stereo(),true)),state(*this,nullptr,"SwellSpaceTime",layout()) {for(int i=0;i<parameterCount;++i)parameters[i]=state.getRawParameterValue(ids[i]);}
 juce::AudioProcessorValueTreeState::ParameterLayout SpaceProcessor::layout(){
  juce::AudioProcessorValueTreeState::ParameterLayout l;
- const char* names[]={"Delay enabled","Reverb enabled","Delay division","Delay rhythm","Feedback","Delay amount","Space size","Reverb amount","Focus","Delay width","Delay low cut","Delay high cut","Reverb width","Reverb low cut","Reverb high cut","Pre-delay","Manual tempo"};
+ const auto names=swell::tr({{"Delay enabled","Delay actif","Delay activo"},{"Reverb enabled","Reverb active","Reverb activa"},{"Delay division","Division du delay","División del delay"},{"Delay rhythm","Rythme du delay","Ritmo del delay"},{"Feedback","Feedback","Feedback"},{"Delay amount","Niveau du delay","Nivel del delay"},{"Space size","Taille de l'espace","Tamaño del espacio"},{"Reverb amount","Niveau de reverb","Nivel de reverb"},{"Focus","Focus","Focus"},{"Delay width","Largeur du delay","Anchura del delay"},{"Delay low cut","Coupe-bas du delay","Corte de graves del delay"},{"Delay high cut","Coupe-haut du delay","Corte de agudos del delay"},{"Reverb width","Largeur de reverb","Anchura de reverb"},{"Reverb low cut","Coupe-bas de reverb","Corte de graves de reverb"},{"Reverb high cut","Coupe-haut de reverb","Corte de agudos de reverb"},{"Pre-delay","Pre-delay","Pre-delay"},{"Manual tempo","Tempo manuel","Tempo manual"}});
  for(int i=0;i<parameterCount;++i){juce::ParameterID id{ids[i],1};float def=presets[0].values[i];
  if(i<2)l.add(std::make_unique<juce::AudioParameterBool>(id,names[i],def>.5f));
  else if(i==2)l.add(std::make_unique<juce::AudioParameterChoice>(id,names[i],juce::StringArray{"1/1","1/2","1/4","1/8","1/16"},2));
- else if(i==3)l.add(std::make_unique<juce::AudioParameterChoice>(id,names[i],juce::StringArray{"Normal","Pointe","Triolet"},0));
+ else if(i==3)l.add(std::make_unique<juce::AudioParameterChoice>(id,names[i],swell::tr({{"Straight","Normal","Normal"},{"Dotted","Pointé","Con puntillo"},{"Triplet","Triolet","Tresillo"}}),0));
  else {float min=0,max=100,step=.1f,skew=1;
  if(i==4)max=90;if(i==9||i==12||i==15)max=150;
  if(i==10||i==13){min=20;max=1000;step=1;skew=.5f;}

@@ -1,4 +1,4 @@
-# Swell Space & Time — 0.1.1
+# Swell Space & Time — 0.2.0
 
 Delay synchronisé et réverbération pour voix, guitare, piano et drums.
 Première version de travail : à évaluer à l'écoute dans vos sessions.

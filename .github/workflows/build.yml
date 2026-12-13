@@ -25,13 +25,12 @@ jobs:
           cd build/SwellSpaceTime_artefacts/Release
           ditto -c -k --keepParent VST3 ../../../package/Swell-Space-and-Time-macOS-VST3.zip
           ditto -c -k --keepParent AU ../../../package/Swell-Space-and-Time-macOS-AU.zip
-          ditto -c -k --keepParent Standalone ../../../package/Swell-Space-and-Time-macOS-Standalone.zip
       - name: Package Windows binaries
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Path package -Force
-          Compress-Archive -Path 'build/SwellSpaceTime_artefacts/Release/VST3/*.vst3', 'build/SwellSpaceTime_artefacts/Release/Standalone/*.exe' -DestinationPath 'package/Swell-Space-and-Time-Windows.zip'
+          Compress-Archive -Path 'build/SwellSpaceTime_artefacts/Release/VST3/*.vst3' -DestinationPath 'package/Swell-Space-and-Time-Windows.zip'
       - uses: actions/upload-artifact@v4
         with:
           name: Swell-Space-and-Time-${{ runner.os }}

@@ -1,5 +1,6 @@
 #pragma once
 #include <array>
+#include "SwellLang.h"
 inline constexpr int parameterCount=17;
 inline constexpr std::array<const char*,parameterCount> ids={"timeOn","spaceOn","division","feel","feedback","delay","size","reverb","focus","tw","tl","th","sw","sl","sh","pre","tempo"};
 struct SpacePreset { const char* category; const char* name; std::array<float,parameterCount> values; };

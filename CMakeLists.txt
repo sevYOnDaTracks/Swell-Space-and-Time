@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.22)
+# Runtime MSVC statique (comme Swell-EQ) : pas de dépendance à VCRUNTIME140.dll / MSVCP140.dll chez le client.
+# Posé avant project() et FetchContent : JUCE et toutes les dépendances en héritent.
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 project(SwellSpaceTime VERSION 0.2.0 LANGUAGES C CXX)
-if(MSVC)
-  set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
-endif()
 set(CMAKE_CXX_STANDARD 17)
 include(FetchContent)
 FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.6 GIT_SHALLOW TRUE)
